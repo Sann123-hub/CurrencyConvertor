@@ -1,21 +1,49 @@
+public class Currency{
 
-import java.util.Scanner;
-
-public class CurrencyConverter {
+    
+    static final double USD_RATE = 86.0;
+    static final double EUR_RATE = 100.0;
+    static final double GBP_RATE = 116.0;
+    static final double JPY_RATE = 0.60;
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        double inr = 5000.0;
 
-        System.out.println("===== Currency Converter =====");
-        System.out.print("Enter amount in USD: ");
+        System.out.println("==============================================");
+        System.out.println("         CURRENCY CONVERTER SYSTEM");
+        System.out.println("==============================================");
+        System.out.println("Base Currency : Indian Rupee (INR)");
+        System.out.println("Amount        : ₹" + inr);
+        System.out.println();
 
-        double usd = sc.nextDouble();
+        convertToUSD(inr);
+        convertToEUR(inr);
+        convertToGBP(inr);
+        convertToJPY(inr);
 
-        double inr = usd * 87.20;
+        System.out.println("----------------------------------------------");
+        System.out.println("Currency conversion completed successfully.");
+        System.out.println("==============================================");
+    }
 
-        System.out.println("INR = ₹" + inr);
+    public static void convertToUSD(double inr) {
+        double usd = inr / USD_RATE;
+        System.out.printf("USD : $%.2f%n", usd);
+    }
 
-        sc.close();
+    public static void convertToEUR(double inr) {
+        double eur = inr / EUR_RATE;
+        System.out.printf("EUR : €%.2f%n", eur);
+    }
+
+    public static void convertToGBP(double inr) {
+        double gbp = inr / GBP_RATE;
+        System.out.printf("GBP : £%.2f%n", gbp);
+    }
+
+    public static void convertToJPY(double inr) {
+        double jpy = inr / JPY_RATE;
+        System.out.printf("JPY : ¥%.2f%n", jpy);
     }
 }
